@@ -21,9 +21,12 @@ yarn serve    # pregled produkcijskog builda
 
 ## Objava
 
+Sajt se objavljuje na https://wiki.gbhs.at preko GitHub Pages.
+
 GitHub Actions provjerava build na svakom pull requestu i pushu u `main`.
 Objava je ručna: **Actions → Site → Run workflow** na grani `main`.
-Prije prve objave u **Settings → Pages** postavi **Source** na **GitHub Actions**.
+Prije prve objave u **Settings → Pages** postavi **Source** na **GitHub Actions** i **Custom domain** na `wiki.gbhs.at`.
+DNS za gbhs.at je u Cloudflareu: `CNAME wiki → mirzacamic.github.io`, DNS only.
 
 ## Licenca
 

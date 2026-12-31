@@ -6,7 +6,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
-const baseUrl = '/GBHS-StudentHub/';
+const baseUrl = '/';
 
 const config: Config = {
   title: 'Student Hub',
@@ -22,10 +22,7 @@ const config: Config = {
     },
   ],
 
-  // Set the production url of your site here
-  url: 'https://mirzacamic.github.io',
-  // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
+  url: 'https://wiki.gbhs.at',
   baseUrl,
 
   // GitHub pages deployment config.
