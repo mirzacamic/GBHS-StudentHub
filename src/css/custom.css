@@ -14,6 +14,8 @@
   --ifm-color-primary-lighter: #93c5fd;
   --ifm-color-primary-lightest: #bfdbfe;
   --ifm-code-font-size: 95%;
+  --ifm-card-border-radius: 8px;
+  --hub-border-color: #d0d7de;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
@@ -33,11 +35,16 @@
   --ifm-global-shadow-lw: none;
   --ifm-global-shadow-md: none;
   --ifm-global-shadow-tl: none;
-  --ifm-card-border-radius: 8px;
+  --hub-border-color: #30363d;
   --ifm-link-color: var(--ifm-color-primary-light);
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
 .footer {
-  border-top: 1px solid #222b38;
+  border-top: 1px solid var(--hub-border-color);
+}
+
+/* GBHS logo je uspravan, pa mu treba malo više visine od podrazumijevanih 2rem. */
+.navbar__logo {
+  height: 2.5rem;
 }

@@ -7,10 +7,10 @@ import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 // Ključ je `tutorialSidebar` jer navbar/footer već pokazuju na to ime.
 //
 // NAPOMENA o draft stranicama:
-// Stub stranice imaju `draft: true`. U dev modu (`npm run start`) sve radi.
-// U PRODUKCIJSKOM buildu (`npm run build`) draftovi se izbacuju, pa ručni sidebar
-// koji ih referencira PUKNE. Dok stranica nije gotova: drži je u dev modu, ili joj
-// zakomentariši red, ili stavi `draft: false` kad je završena i provjerena.
+// Stub stranice imaju `draft: true`. U dev modu (`yarn start`) se vide sve.
+// U produkcijskom buildu (`yarn build`) draftovi se izbacuju iz menija, a njihove
+// kartice na početnoj dobiju oznaku "Uskoro". Kad je stranica gotova i provjerena,
+// stavi `draft: false` i sve se poveže samo; ovdje ne treba ništa mijenjati.
 //
 // Svaka TEMA ima kratak stabilan `slug` (npr. /viza) -> URL je /docs/viza.
 // Na te slugove pokazuju i kartice na landing stranici.

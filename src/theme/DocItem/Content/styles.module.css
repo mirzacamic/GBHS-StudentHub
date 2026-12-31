@@ -1,0 +1,5 @@
+.lastChecked {
+  color: var(--ifm-font-color-secondary);
+  font-size: 0.9rem;
+  margin-top: calc(var(--ifm-h1-vertical-rhythm-bottom) * var(--ifm-leading) * -0.6);
+}

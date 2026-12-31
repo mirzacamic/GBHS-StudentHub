@@ -1,0 +1,167 @@
+{
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Zatvori"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Nazad na vrh"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Kopirano"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Kopiraj"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "Kopiraj kod"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "Uključi/isključi prelom teksta"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Sakrij kategoriju '{label}'"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Proširi kategoriju '{label}'"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "Došlo je do greške na ovoj stranici."
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Pokušaj ponovo"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(otvara se u novoj kartici)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Glavni meni"
+  },
+  "theme.NotFound.title": {
+    "message": "Stranica nije pronađena"
+  },
+  "theme.NotFound.p1": {
+    "message": "Nismo mogli pronaći ono što tražiš."
+  },
+  "theme.NotFound.p2": {
+    "message": "Stranica je možda premještena ili još nije objavljena. Kreni od početne stranice i potraži temu tamo."
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "Na ovoj stranici"
+  },
+  "theme.admonition.caution": {
+    "message": "oprez"
+  },
+  "theme.admonition.danger": {
+    "message": "opasnost"
+  },
+  "theme.admonition.info": {
+    "message": "info"
+  },
+  "theme.admonition.note": {
+    "message": "napomena"
+  },
+  "theme.admonition.tip": {
+    "message": "savjet"
+  },
+  "theme.admonition.warning": {
+    "message": "upozorenje"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Promijeni temu (trenutno: {mode})"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "tamna"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "svijetla"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "sistemska"
+  },
+  "theme.common.editThisPage": {
+    "message": "Uredi ovu stranicu"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Direktan link na {heading}"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Preskoči na glavni sadržaj"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Nacrt"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Ova stranica je nacrt. Vidljiva je samo u dev modu i neće biti dio objavljenog sajta."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Neizlistana stranica"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Ova stranica nije izlistana. Pretraživači je neće indeksirati i dostupna je samo preko direktnog linka."
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "{count} stavka|{count} stavke|{count} stavki"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Početna stranica"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Putanja"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "Navigacija kroz stranice"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Sljedeće"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Prethodno"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Zatvori meni"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Sakrij bočni meni"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Sakrij bočni meni"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Prikaži bočni meni"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Prikaži bočni meni"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Bočni meni"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "Otvori/zatvori meni"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} s oznakom \"{tagName}\""
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "{count} stranica|{count} stranice|{count} stranica"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Sakrij padajući meni"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Proširi padajući meni"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Jezici"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Nazad na glavni meni"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Oznake:"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Prikaži sve oznake"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Oznake"
+  }
+}

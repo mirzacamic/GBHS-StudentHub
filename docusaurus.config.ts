@@ -1,19 +1,32 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
+const baseUrl = '/GBHS-StudentHub/';
+
 const config: Config = {
   title: 'Student Hub',
   tagline: 'Početna tačka za studij, život i uspjeh u Grazu',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/favicon.png',
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'apple-touch-icon',
+        href: `${baseUrl}img/apple-touch-icon.png`,
+      },
+    },
+  ],
 
   // Set the production url of your site here
   url: 'https://mirzacamic.github.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/GBHS-StudentHub/',
+  baseUrl,
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
@@ -22,15 +35,31 @@ const config: Config = {
   deploymentBranch: 'gh-pages',
   trailingSlash: false,
 
-  onBrokenLinks: 'warn',
-  onBrokenMarkdownLinks: 'warn',
+  // Pokvaren link ruši build, da nikad ne završi na objavljenom sajtu.
+  onBrokenLinks: 'throw',
+  markdown: {
+    hooks: {
+      // Link na postojeći .md fajl koji se ne može razriješiti vodi na draft.
+      // Njega src/theme/MDXComponents/A.tsx prikaže kao tekst "(uskoro)".
+      // Link na fajl koji uopšte ne postoji je greška.
+      onBrokenMarkdownLinks: ({sourceFilePath, url}) => {
+        const target = decodeURI(url.replace(/[?#].*$/, ''));
+        const exists = [path.dirname(sourceFilePath), 'docs'].some((dir) =>
+          fs.existsSync(path.join(dir, target)),
+        );
+        if (!exists) {
+          throw new Error(
+            `Link "${url}" u fajlu ${sourceFilePath} vodi na fajl koji ne postoji.`,
+          );
+        }
+      },
+    },
+  },
 
-  // Even if you don't use internationalization, you can use this field to set
-  // useful metadata like html lang. For example, if your site is Chinese, you
-  // may want to replace "en" with "zh-Hans".
+  // Prevodi teksta teme (dugmad, 404, itd.) su u i18n/bs/code.json.
   i18n: {
-    defaultLocale: 'en',
-    locales: ['en'],
+    defaultLocale: 'bs',
+    locales: ['bs'],
   },
 
   presets: [
@@ -39,27 +68,9 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/mirzacamic/GBHS-StudentHub/tree/main/docs',
+          editUrl: 'https://github.com/mirzacamic/GBHS-StudentHub/edit/main/',
         },
-        blog: {
-          showReadingTime: true,
-          routeBasePath: 'news',
-          feedOptions: {
-            type: ['rss', 'atom'],
-            xslt: true,
-          },
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/mirzacamic/GBHS-StudentHub/tree/main/docs',
-          // Useful options to enforce blogging best practices
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
-          onUntruncatedBlogPosts: 'warn',
-        },
+        blog: false,
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -68,22 +79,21 @@ const config: Config = {
   ],
 
   themeConfig: {
-    // Replace with your project's social card
-    image: 'img/docusaurus-social-card.jpg',
+    image: 'img/social-card.png',
     navbar: {
       title: 'Student Hub',
       logo: {
-        alt: 'My Site Logo',
-        src: 'img/logo.svg',
+        alt: 'GBHS Graz',
+        src: 'img/logo-light.png',
+        srcDark: 'img/logo-dark.png',
       },
       items: [
         {
-          type: 'docSidebar',
-          sidebarId: 'tutorialSidebar',
+          to: '/',
           position: 'left',
           label: 'Baza znanja',
+          activeBaseRegex: `^${baseUrl}(docs/.*)?$`,
         },
-        {to: '/news', label: 'Novosti', position: 'left'},
         {
           href: 'https://github.com/mirzacamic/GBHS-StudentHub/tree/main/docs',
           label: 'GitHub',
@@ -99,11 +109,15 @@ const config: Config = {
           items: [
             {
               label: 'Baza znanja',
-              to: '/docs/intro',
+              to: '/',
             },
             {
-              label: 'Novosti',
-              to: '/news',
+              label: 'Licenca',
+              to: '/docs/license',
+            },
+            {
+              label: 'GitHub',
+              href: 'https://github.com/mirzacamic/GBHS-StudentHub',
             },
           ],
         },
@@ -111,11 +125,11 @@ const config: Config = {
           title: 'Društvene mreže',
           items: [
             {
-              label: 'GBHS Website',
+              label: 'GBHS web stranica',
               href: 'https://www.gbhs.at',
             },
             {
-              label: 'WhatsApp Community',
+              label: 'WhatsApp zajednica',
               href: 'https://chat.whatsapp.com/HV7qlBT0r2m601iAcvHsiB',
             },
             {
@@ -124,25 +138,8 @@ const config: Config = {
             },
           ],
         },
-        {
-          title: 'Više',
-          items: [
-            {
-              label: 'Novosti',
-              to: '/news',
-            },
-            {
-              label: 'GitHub',
-              href: 'https://github.com/mirzacamic/GBHS-StudentHub',
-            },
-          ],
-        },
       ],
-    copyright: `Copyright © ${new Date().getFullYear()} GBHS Student Hub. 
-    Content licensed by <a href="https://www.gbhs.at" target="_blank" rel="noopener noreferrer">GBHS</a>. <a href="/docs/license">View license</a>.`,
-
-
-      
+      copyright: `Copyright © ${new Date().getFullYear()} GBHS Student Hub. Sav sadržaj je vlasništvo udruženja <a href="https://www.gbhs.at" target="_blank" rel="noopener noreferrer">GBHS</a>.`,
     },
     prism: {
       theme: prismThemes.github,
@@ -150,7 +147,5 @@ const config: Config = {
     },
   } satisfies Preset.ThemeConfig,
 };
-
-
 
 export default config;

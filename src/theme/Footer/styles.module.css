@@ -16,23 +16,28 @@
 }
 
 .footerSiteTitle {
-  color: var(--ifm-font-color-base);
+  color: var(--ifm-footer-title-color);
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
 }
 
 .footerTagline {
-  color: var(--ifm-font-color-secondary);
+  color: var(--ifm-footer-color);
   font-size: 0.95rem;
   margin-bottom: 1.5rem;
 }
 
 .footerCopyright {
-  color: var(--ifm-font-color-secondary);
+  color: var(--ifm-footer-color);
   font-size: 0.85rem;
   line-height: 1.4;
   margin-top: auto;
+}
+
+.footerCopyright a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 .footerLinksCol {
@@ -48,7 +53,7 @@
 }
 
 .footerLinkTitle {
-  color: var(--ifm-font-color-base);
+  color: var(--ifm-footer-title-color);
   font-size: 1.1rem;
   font-weight: 700;
   margin-bottom: 1rem;
