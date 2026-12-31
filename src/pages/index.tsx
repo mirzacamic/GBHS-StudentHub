@@ -2,6 +2,9 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import Head from '@docusaurus/Head';
+import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
+import {useDocsData} from '@docusaurus/plugin-content-docs/client';
+import clsx from 'clsx';
 import styles from './index.module.css';
 
 type CardItem = {
@@ -107,7 +110,7 @@ const phases: Phase[] = [
     title: 'Prije dolaska',
     description: 'Sve što treba obaviti prije nego kročiš u Graz.',
     cards: [
-      {title: 'Univerziteti', description: 'Pregled TU Graz, Uni Graz i drugih fakulteta.', link: '/docs/univerziteti', icon: icon.univerzitet},
+      {title: 'Univerziteti', description: 'Pregled TU Graz, Uni Graz i drugih fakulteta.', link: '/docs/prije-dolaska/univerziteti/pregled', icon: icon.univerzitet},
       {title: 'Upis', description: 'Proces upisa, potrebni dokumenti i rokovi.', link: '/docs/upis', icon: icon.upis},
       {title: 'Viza i boravak', description: 'Viza D, produženje boravka i potrebne prijave.', link: '/docs/viza', icon: icon.viza},
       {title: 'Smještaj', description: 'Studentski domovi, privatni stanovi i savjeti.', link: '/docs/smjestaj', icon: icon.smjestaj},
@@ -147,7 +150,43 @@ const phases: Phase[] = [
   },
 ];
 
+// Kartica je link samo ako stranica postoji u ovom buildu. Draft stranice se
+// izbacuju iz produkcije, pa njihove kartice automatski dobiju oznaku "Uskoro".
+function useIsPublished(): (link: string) => boolean {
+  const {withBaseUrl} = useBaseUrlUtils();
+  const {versions} = useDocsData(undefined);
+  const paths = new Set(versions.flatMap((v) => v.docs.map((doc) => doc.path)));
+  return (link) => paths.has(withBaseUrl(link));
+}
+
+function CardShell({
+  item,
+  published,
+  className,
+  children,
+}: {
+  item: CardItem;
+  published: boolean;
+  className: string;
+  children: React.ReactNode;
+}) {
+  if (!published) {
+    return (
+      <div className={clsx(className, styles.cardSoon)}>
+        {children}
+        <span className={styles.soonBadge}>Uskoro</span>
+      </div>
+    );
+  }
+  return (
+    <Link to={item.link} className={className}>
+      {children}
+    </Link>
+  );
+}
+
 export default function Home() {
+  const isPublished = useIsPublished();
   return (
     <Layout title="Dobrodošli" description="Baza znanja za BH studente u Grazu">
       <Head>
@@ -185,33 +224,33 @@ export default function Home() {
               </div>
 
               {phase.cards.length === 1 ? (
-                <Link to={phase.cards[0].link} className={styles.bannerCard}>
+                <CardShell
+                  item={phase.cards[0]}
+                  published={isPublished(phase.cards[0].link)}
+                  className={styles.bannerCard}>
                   <div className={styles.bannerIcon}>{phase.cards[0].icon}</div>
                   <div>
                     <h3 className={styles.cardTitle}>{phase.cards[0].title}</h3>
                     <p className={styles.cardDesc}>{phase.cards[0].description}</p>
                   </div>
-                </Link>
+                </CardShell>
               ) : (
                 <div className={styles.phaseGrid}>
                   {phase.cards.map((item) => (
-                    <Link key={item.title} to={item.link} className={styles.card}>
+                    <CardShell
+                      key={item.title}
+                      item={item}
+                      published={isPublished(item.link)}
+                      className={styles.card}>
                       <div className={styles.cardIcon}>{item.icon}</div>
                       <h3 className={styles.cardTitle}>{item.title}</h3>
                       <p className={styles.cardDesc}>{item.description}</p>
-                    </Link>
+                    </CardShell>
                   ))}
                 </div>
               )}
             </div>
           ))}
-        </section>
-
-        <section className={styles.latestNewsSection}>
-          <div className={styles.latestNewsContainer}>
-            <h2 className={styles.latestNewsTitle}>Najnovije vijesti</h2>
-            <p style={{textAlign: 'center'}}>Trenutno nema novosti.</p>
-          </div>
         </section>
       </main>
     </Layout>

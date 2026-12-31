@@ -1,6 +1,7 @@
 import React from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {useThemeConfig, type Footer, type FooterLinkItem} from '@docusaurus/theme-common';
 import styles from './styles.module.css';
 
@@ -42,8 +43,10 @@ function FooterLink({item}: FooterLinkProps) {
   );
 }
 
-export default function FooterLayout(): JSX.Element | null {
-  const {footer, title, tagline} = useThemeConfig();
+export default function FooterLayout(): React.JSX.Element | null {
+  const {footer} = useThemeConfig();
+  const {siteConfig} = useDocusaurusContext();
+  const {title, tagline} = siteConfig;
 
   if (!footer) {
     return null;
