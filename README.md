@@ -1,41 +1,30 @@
-# Website
+# GBHS Student Hub
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+Baza znanja za studente iz BiH u Grazu, projekat [udruženja GBHS](https://www.gbhs.at).
+Sajt je napravljen u [Docusaurusu](https://docusaurus.io/).
 
-### Installation
-
-```
-$ yarn
-```
-
-### Local Development
+## Pokretanje
 
 ```
-$ yarn start
+yarn          # instalacija
+yarn start    # dev server, vidi i draft stranice
+yarn build    # produkcijski build u build/
+yarn serve    # pregled produkcijskog builda
 ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+## Sadržaj
 
-### Build
+- Stranice su u `docs/`, a redoslijed i meni u `sidebars.ts`. Za novu stranicu kreni od `docs/_TEMPLATE.md`.
+- Stranica s `draft: true` se vidi samo u dev modu. U produkciji njena kartica na početnoj ima oznaku "Uskoro", a linkovi na nju su običan tekst.
+- Kad je stranica gotova i provjerena, stavi `draft: false` i ažuriraj `last_update`.
+- Pokvaren interni link ruši `yarn build`.
 
-```
-$ yarn build
-```
+## Objava
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
+GitHub Actions provjerava build na svakom pull requestu i pushu u `main`.
+Objava je ručna: **Actions → Site → Run workflow** na grani `main`.
+Prije prve objave u **Settings → Pages** postavi **Source** na **GitHub Actions**.
 
-### Deployment
+## Licenca
 
-Using SSH:
-
-```
-$ USE_SSH=true yarn deploy
-```
-
-Not using SSH:
-
-```
-$ GIT_USER=<Your GitHub username> yarn deploy
-```
-
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+Vidi [docs/license.md](docs/license.md).
