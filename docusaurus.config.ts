@@ -77,6 +77,11 @@ const config: Config = {
 
   themeConfig: {
     image: 'img/social-card.png',
+    // Tamna tema je početna za sve; posjetilac je i dalje može promijeniti.
+    colorMode: {
+      defaultMode: 'dark',
+      respectPrefersColorScheme: false,
+    },
     navbar: {
       title: 'Student Hub',
       logo: {
