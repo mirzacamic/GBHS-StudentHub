@@ -68,10 +68,28 @@ const config: Config = {
           editUrl: 'https://github.com/mirzacamic/GBHS-StudentHub/edit/main/',
         },
         blog: false,
+        sitemap: {
+          ignorePatterns: ['/search'],
+        },
         theme: {
           customCss: './src/css/custom.css',
         },
       } satisfies Preset.Options,
+    ],
+  ],
+
+  // Pretraga radi samo u produkcijskom buildu (`yarn build && yarn serve`).
+  plugins: ['./plugins/search-diacritics/index.ts'],
+  themes: [
+    [
+      '@easyops-cn/docusaurus-search-local',
+      {
+        hashed: true,
+        indexBlog: false,
+        // Engleska pravila za korijen riječi i "nebitne" riječi ne vrijede za bosanski.
+        removeDefaultStemmer: true,
+        removeDefaultStopWordFilter: true,
+      },
     ],
   ],
 

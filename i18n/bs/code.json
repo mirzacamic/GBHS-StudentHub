@@ -163,5 +163,35 @@
   },
   "theme.tags.tagsPageTitle": {
     "message": "Oznake"
+  },
+  "theme.SearchBar.label": {
+    "message": "Pretraži"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "Nema rezultata"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "Prikaži sve rezultate"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "Prikaži sve rezultate u \"{context}\""
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "Prikaži sve rezultate izvan \"{context}\""
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "{count} rezultat|{count} rezultata|{count} rezultata"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "Pretraži bazu znanja"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "Rezultati za \"{query}\""
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "Nema rezultata. Pokušaj s drugom ili kraćom riječi."
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "Svuda"
   }
 }

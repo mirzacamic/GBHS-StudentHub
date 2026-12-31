@@ -18,6 +18,7 @@ yarn serve    # pregled produkcijskog builda
 - Stranica s `draft: true` se vidi samo u dev modu. U produkciji njena kartica na početnoj ima oznaku "Uskoro", a linkovi na nju su običan tekst.
 - Kad je stranica gotova i provjerena, stavi `draft: false` i ažuriraj `last_update`.
 - Pokvaren interni link ruši `yarn build`.
+- Pretraga se gradi pri `yarn build` i obuhvata samo objavljene stranice. Ne radi uz `yarn start`; lokalno je isprobaj s `yarn build && yarn serve`.
 
 ## Objava
 
