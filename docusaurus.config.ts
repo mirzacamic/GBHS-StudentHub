@@ -68,6 +68,9 @@ const config: Config = {
           editUrl: 'https://github.com/mirzacamic/GBHS-StudentHub/edit/main/',
         },
         blog: false,
+        sitemap: {
+          ignorePatterns: ['/search'],
+        },
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -75,8 +78,28 @@ const config: Config = {
     ],
   ],
 
+  // Pretraga radi samo u produkcijskom buildu (`yarn build && yarn serve`).
+  plugins: ['./plugins/search-diacritics/index.ts'],
+  themes: [
+    [
+      '@easyops-cn/docusaurus-search-local',
+      {
+        hashed: true,
+        indexBlog: false,
+        // Engleska pravila za korijen riječi i "nebitne" riječi ne vrijede za bosanski.
+        removeDefaultStemmer: true,
+        removeDefaultStopWordFilter: true,
+      },
+    ],
+  ],
+
   themeConfig: {
     image: 'img/social-card.png',
+    // Tamna tema je početna za sve; posjetilac je i dalje može promijeniti.
+    colorMode: {
+      defaultMode: 'dark',
+      respectPrefersColorScheme: false,
+    },
     navbar: {
       title: 'Student Hub',
       logo: {

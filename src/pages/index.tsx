@@ -2,7 +2,8 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import Head from '@docusaurus/Head';
-import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
+import {useHistory} from '@docusaurus/router';
+import useBaseUrl, {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
 import {useDocsData} from '@docusaurus/plugin-content-docs/client';
 import clsx from 'clsx';
 import styles from './index.module.css';
@@ -185,6 +186,31 @@ function CardShell({
   );
 }
 
+function HeroSearch() {
+  const history = useHistory();
+  const searchUrl = useBaseUrl('/search');
+  return (
+    <form
+      role="search"
+      action={searchUrl}
+      className={styles.searchContainer}
+      onSubmit={(event) => {
+        event.preventDefault();
+        const query = String(new FormData(event.currentTarget).get('q')).trim();
+        history.push(query ? `${searchUrl}?q=${encodeURIComponent(query)}` : searchUrl);
+      }}>
+      <input
+        type="search"
+        name="q"
+        placeholder="🔍 Pretraži bazu znanja..."
+        className={styles.searchInput}
+        aria-label="Pretraži bazu znanja"
+        autoComplete="off"
+      />
+    </form>
+  );
+}
+
 export default function Home() {
   const isPublished = useIsPublished();
   return (
@@ -200,15 +226,7 @@ export default function Home() {
               Pronađi sve informacije o studiju, vizama, smještaju i životu u Grazu —
               na jednom mjestu.
             </p>
-            <div className={styles.searchContainer}>
-              <input
-                type="text"
-                placeholder="🔍 Pretraži bazu znanja..."
-                className={styles.searchInput}
-                readOnly
-                aria-label="Pretraži bazu znanja"
-              />
-            </div>
+            <HeroSearch />
           </div>
         </section>
 
