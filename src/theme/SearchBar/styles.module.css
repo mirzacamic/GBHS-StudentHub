@@ -1,0 +1,45 @@
+.hero {
+  --search-local-modal-width: 100%;
+  --search-local-modal-width-sm: 100%;
+  margin: 0 auto;
+  max-width: 600px;
+  text-align: left;
+  width: 100%;
+}
+
+.hero > div {
+  margin-left: 0;
+}
+
+/* autocomplete.js pri prvom fokusu umota input u <span> s inline stilom. */
+.hero > div > span {
+  display: block !important;
+}
+
+.hero > div > svg {
+  color: var(--ifm-font-color-secondary);
+  left: 1.5rem;
+}
+
+.hero input:global(.navbar__search-input) {
+  background-color: var(--ifm-background-surface-color);
+  border: 1px solid var(--hub-border-color);
+  border-radius: var(--ifm-card-border-radius);
+  color: var(--ifm-font-color-base);
+  display: block;
+  font-size: 1.1rem;
+  height: auto;
+  padding: 1rem 5.5rem 1rem 3.25rem;
+  transition: 0.2s ease-in-out;
+  width: 100%;
+}
+
+.hero input:global(.navbar__search-input):focus {
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 0 0 3px rgba(79, 135, 242, 0.3);
+  outline: 0;
+}
+
+.hero input:global(.navbar__search-input)::placeholder {
+  color: var(--ifm-font-color-secondary);
+}
