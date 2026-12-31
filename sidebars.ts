@@ -31,10 +31,8 @@ const sidebars: SidebarsConfig = {
           type: 'category',
           label: 'Univerziteti',
           link: {
-            type: 'generated-index',
-            slug: '/univerziteti',
-            description:
-              'Pregled univerziteta i fakulteta u Grazu i kako izabrati.',
+            type: 'doc',
+            id: 'prije-dolaska/univerziteti/pregled',
           },
           items: [
             'prije-dolaska/univerziteti/tu-graz',
@@ -42,6 +40,7 @@ const sidebars: SidebarsConfig = {
             'prije-dolaska/univerziteti/kunstuni-graz',
             'prije-dolaska/univerziteti/med-uni-graz',
             'prije-dolaska/univerziteti/fh-joanneum',
+            'prije-dolaska/univerziteti/razlika-uni-fh',
           ],
         },
         {

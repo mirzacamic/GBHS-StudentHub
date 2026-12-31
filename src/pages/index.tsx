@@ -107,7 +107,7 @@ const phases: Phase[] = [
     title: 'Prije dolaska',
     description: 'Sve što treba obaviti prije nego kročiš u Graz.',
     cards: [
-      {title: 'Univerziteti', description: 'Pregled TU Graz, Uni Graz i drugih fakulteta.', link: '/docs/univerziteti', icon: icon.univerzitet},
+      {title: 'Univerziteti', description: 'Pregled TU Graz, Uni Graz i drugih fakulteta.', link: '/docs/prije-dolaska/univerziteti/pregled', icon: icon.univerzitet},
       {title: 'Upis', description: 'Proces upisa, potrebni dokumenti i rokovi.', link: '/docs/upis', icon: icon.upis},
       {title: 'Viza i boravak', description: 'Viza D, produženje boravka i potrebne prijave.', link: '/docs/viza', icon: icon.viza},
       {title: 'Smještaj', description: 'Studentski domovi, privatni stanovi i savjeti.', link: '/docs/smjestaj', icon: icon.smjestaj},
