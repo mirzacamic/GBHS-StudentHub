@@ -95,6 +95,10 @@ const config: Config = {
 
   themeConfig: {
     image: 'img/social-card.png',
+    metadata: [
+      {property: 'og:site_name', content: 'GBHS Student Hub'},
+      {property: 'og:type', content: 'website'},
+    ],
     // Tamna tema je početna za sve; posjetilac je i dalje može promijeniti.
     colorMode: {
       defaultMode: 'dark',
