@@ -151,6 +151,24 @@ const phases: Phase[] = [
   },
 ];
 
+// Podaci za Google: ime sajta i ko stoji iza njega.
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'GBHS Student Hub',
+  alternateName: 'Student Hub',
+  url: 'https://wiki.gbhs.at/',
+  inLanguage: 'bs',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Udruženje bosanskohercegovačkih studenata u Grazu',
+    alternateName: 'GBHS',
+    url: 'https://gbhs.at/',
+    logo: 'https://wiki.gbhs.at/img/favicon.png',
+    sameAs: ['https://www.instagram.com/gbhs_graz/'],
+  },
+};
+
 // Kartica je link samo ako stranica postoji u ovom buildu. Draft stranice se
 // izbacuju iz produkcije, pa njihove kartice automatski dobiju oznaku "Uskoro".
 function useIsPublished(): (link: string) => boolean {
@@ -189,9 +207,12 @@ function CardShell({
 export default function Home() {
   const isPublished = useIsPublished();
   return (
-    <Layout title="Dobrodošli" description="Baza znanja za BH studente u Grazu">
+    <Layout
+      title="Studij u Grazu: vodič za studente iz BiH"
+      description="Vodič za studente iz BiH u Grazu: upis na fakultet, viza i boravak, smještaj, finansije, posao i svakodnevni život. Priprema ga udruženje GBHS.">
       <Head>
         <meta name="keywords" content="Graz, studenti, Bosna, studij, vodič, GBHS" />
+        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       </Head>
       <main className={styles.homeContainer}>
         <section className={styles.hero}>
